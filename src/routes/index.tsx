@@ -4,7 +4,7 @@ import hero from "../assets/hero-workbench.jpg";
 import { Badge, Pill, WHATSAPP, meta } from "../components/site";
 
 export const Route = createFileRoute("/")({
-  head: () => meta("Técnico de Informática em Rio Claro | Assistência Técnica", "Técnico de Informática em Rio Claro. Manutenção de computadores, notebooks, formatação, instalação de programas, remoção de vírus e suporte técnico especializado."),
+  head: () => meta("Técnico de Informática em Rio Claro | Assistência Técnica", "Técnico de Informática em Rio Claro. Manutenção de computadores e notebooks, formatação, instalação de programas, remoção de vírus e suporte técnico especializado."),
   component: Index,
 });
 
