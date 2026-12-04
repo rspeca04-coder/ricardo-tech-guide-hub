@@ -4,7 +4,7 @@ import hero from "../assets/hero-workbench.jpg";
 import { Badge, Pill, WHATSAPP, meta } from "../components/site";
 
 export const Route = createFileRoute("/")({
-  head: () => meta("Ricardo · Técnico de Informática em Campinas", "Manutenção completa, troca de peças, limpeza interna e formatação. Diagnóstico honesto e entrega no prazo."),
+  head: () => meta("Técnico de Informática em Rio Claro | Assistência Técnica", "Manutenção completa, troca de peças, limpeza interna e formatação. Diagnóstico honesto e entrega no prazo."),
   component: Index,
 });
 
@@ -92,7 +92,7 @@ function Index() {
         <div className="rounded-2xl bg-secondary-foreground/10 p-6">
           <h3 className="font-semibold">Atendimento</h3>
           <dl className="mt-4 space-y-3 text-sm">
-            {[["Seg – Sex", "08h – 18h"], ["Sábado", "09h – 13h"], ["Retirada e entrega", "Disponível"]].map(([k, v]) => (
+            [["Seg – Sex", "08h – 18h"], ["Sábado", "09h – 13h"], ["Retirada e entrega", "Disponível"]].map(([k, v]) => (
               <div key={k} className="flex justify-between border-b border-secondary-foreground/10 pb-2"><dt className="opacity-70">{k}</dt><dd className="font-medium">{v}</dd></div>
             ))}
           </dl>
