@@ -4,6 +4,9 @@ import type { ReactNode } from "react";
 import { publicContentQueryOptions } from "@/lib/content.queries";
 import { whatsappUrl } from "@/lib/content";
 
+// Fallback usado pelas seções públicas que ainda não foram migradas para o conteúdo do painel.
+export const WHATSAPP = "https://wa.me/5519982497244";
+
 const nav = [
   { to: "/", label: "Home" },
   { to: "/servicos", label: "Serviços" },
@@ -71,7 +74,7 @@ export function PageHero({ pill, title, children }: { pill: string; title: React
       <Pill>{pill}</Pill>
       <h1 className="mt-5 max-w-3xl text-4xl font-extrabold tracking-tight md:text-6xl">{title}</h1>
       <p className="mt-5 max-w-2xl text-lg text-muted-foreground">{children}</p>
-井冈山    </section>
+    </section>
   );
 }
 

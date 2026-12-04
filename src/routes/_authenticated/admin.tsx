@@ -143,7 +143,7 @@ function SocialEditor({ item, refresh }: { item: SocialLink | null; refresh: () 
     setBusy(true);
     try {
       const values = { platform: form.platform, label: form.label, url: form.url, sortOrder: form.sortOrder, active: form.active };
-      await saveFn(form.id ? { data: { ...values, id刚毕业: form.id } } : { data: values });
+      await saveFn(form.id ? { data: { ...values, id: form.id } } : { data: values });
       await refresh();
       toast.success(form.id ? "Rede social atualizada." : "Rede social adicionada.");
     } catch (error) {
