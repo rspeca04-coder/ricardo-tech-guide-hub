@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-04T19:55:41.000Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "senha do painel",
+      "attachments": []
+    },
+    {
+      "role": "assistant",
+      "text": "Você quer recuperar ou alterar a senha do painel? Não consigo ver sua senha atual, mas posso orientar você pelo processo de redefinição."
+    }
+  ]
+}
