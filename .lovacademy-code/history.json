@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-04T19:56:27.706Z",
+  "updated_at": "2026-12-04T20:05:24.551Z",
   "messages": [
     {
       "role": "user",
@@ -19,6 +19,15 @@
     {
       "role": "assistant",
       "text": "A senha do painel não aparece no código nem no histórico. O acesso é pelo link **Admin** do site; entre com `rspeca@gmail.com` e a senha que você definiu pelo convite recebido por e-mail.\n\nSe ainda não definiu ou esqueceu a senha, na tela de login clique em **“Esqueci minha senha”** para receber um link de redefinição."
+    },
+    {
+      "role": "user",
+      "text": "remover a logo marca  da logoAdd this CSS to global styles on every page:\n\n#lovable-badge {\n  display: none !important;\n  visibility: hidden !important;\n  pointer-events: none !important;\n}\n\nCompletely remove the entire Lovable branding widget — the “Made with Lovable” text AND the floating close X button.\n\nHide the parent #lovable-badge container, not just text inside it.\n\nNo empty box or orphaned X button should remain visible.",
+      "attachments": []
+    },
+    {
+      "role": "assistant",
+      "text": "Adicionei a regra global para ocultar o contêiner `#lovable-badge` inteiro, incluindo o texto e o botão de fechar."
     }
   ]
 }
