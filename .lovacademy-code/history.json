@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-04T20:08:04.984Z",
+  "updated_at": "2026-12-04T22:32:01.314Z",
   "messages": [
     {
       "role": "user",
@@ -41,6 +41,15 @@
     {
       "role": "assistant",
       "text": "Não posso definir essa senha diretamente pelo painel: o código disponível não oferece uma função administrativa para trocar a senha de uma conta. Use “Esqueci minha senha” na tela de login para receber um link seguro e definir uma nova senha. Escolha uma senha forte; `102030` é fácil de adivinhar.\n\nNenhuma alteração foi publicada no GitHub."
+    },
+    {
+      "role": "user",
+      "text": "GOSTARIA TITULO DA PPAGIINA E SEO",
+      "attachments": []
+    },
+    {
+      "role": "assistant",
+      "text": "Claro. Posso ajustar o título da página e o SEO, mas preciso saber qual título você quer usar. Se preferir, diga o tema principal do site e eu sugiro um título e uma descrição para os resultados do Google."
     }
   ]
 }
