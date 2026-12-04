@@ -4,7 +4,7 @@ import hero from "../assets/hero-workbench.jpg";
 import { Badge, Pill, WHATSAPP, meta } from "../components/site";
 
 export const Route = createFileRoute("/")({
-  head: () => meta("Técnico de Informática em Rio Claro | Assistência Técnica", "Manutenção completa, troca de peças, limpeza interna e formatação. Diagnóstico honesto e entrega no prazo."),
+  head: () => meta("Técnico de Informática em Rio Claro | Assistência Técnica", "Técnico de Informática em Rio Claro. Manutenção de computadores, notebooks, formatação, instalação de programas, remoção de vírus e suporte técnico especializado."),
   component: Index,
 });
 
@@ -40,7 +40,7 @@ function Index() {
             <Link to="/servicos" className="rounded-xl bg-card px-6 py-3.5 font-semibold shadow-soft">Ver serviços</Link>
           </div>
           <div className="mt-10 flex gap-8">
-            {[["12+", "anos de bancada"], ["4.9★", "avaliação Google"], ["24h", "prazo médio"]].map(([n, l]) => (
+            {[['12+', 'anos de bancada'], ['4.9★', 'avaliação Google'], ['24h', 'prazo médio']].map(([n, l]) => (
               <div key={l}>
                 <div className="text-2xl font-bold">{n}</div>
                 <div className="text-sm text-muted-foreground">{l}</div>
