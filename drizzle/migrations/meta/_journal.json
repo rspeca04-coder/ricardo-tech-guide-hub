@@ -1,0 +1,34 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796412802759,
+      "tag": "0000_create_admin_roles_and_settings",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796412816648,
+      "tag": "0001_create_social_links",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796412837814,
+      "tag": "0002_create_videos",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796412854635,
+      "tag": "0003_create_downloads",
+      "breakpoints": true
+    }
+  ]
+}
