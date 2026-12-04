@@ -27,8 +27,7 @@ export function Header({ isSignedIn }: { isSignedIn: boolean }) {
     <header className="mx-auto max-w-6xl px-4 pt-4">
       <div className="flex items-center justify-between gap-4 rounded-2xl bg-card px-5 py-3 shadow-soft">
         <Link to="/" className="leading-none">
-          <span className="block text-xl font-extrabold italic text-primary">Ricardo</span>
-          <span className="block text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Técnico de Informática</span>
+          <span className="block text-xl font-extrabold italic text-primary">TecnoFix</span>
         </Link>
         <nav className="hidden gap-6 text-sm md:flex">
           {nav.map((n) => (
