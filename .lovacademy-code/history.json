@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-04T22:46:22.794Z",
+  "updated_at": "2026-12-04T22:59:42.810Z",
   "messages": [
     {
       "role": "user",
@@ -152,6 +152,15 @@
     {
       "role": "assistant",
       "text": "Alterações aplicadas no GitHub: src/components/site.tsx"
+    },
+    {
+      "role": "user",
+      "text": "Altere o título principal (Page Title) do meu site para:\n\nTécnico de Informática em Rio Claro | Assistência Técnica\n\nConfigure também o SEO da página:\n\nMeta Title: Técnico de Informática em Rio Claro | Assistência Técnica\n\nMeta Description: Técnico de Informática em Rio Claro. Manutenção de computadores e notebooks, formatação, instalação de programas, remoção de vírus e suporte técnico especializado.\n\nAtualize a tag HTML title, as meta tags description e Open Graph.\n\nMantenha todo o layout, design, funcionalidades e conteúdo atual do site. Não faça nenhuma outra alteração visual.\n\nGaranta que as alterações sejam aplicadas e estejam prontas para publicação.Altere o título principal (Page Title) do meu site para:\n\nTécnico de Informática em Rio Claro | Assistência Técnica\n\nConfigure também o SEO da página:\n\nMeta Title: Técnico de Informática em Rio Claro | Assistência Técnica\n\nMeta Description: Técnico de Informática em Rio Claro. Manutenção de computadores e notebooks, formatação, instalação de programas, remoção de vírus e suporte técnico especializado.\n\nAtualize a tag HTML title, as meta tags description e Open Graph.\n\nMantenha todo o layout, design, funcionalidades e conteúdo atual do site. Não faça nenhuma outra alteração visual.\n\nGaranta que as alterações sejam aplicadas e estejam prontas para publicação.",
+      "attachments": []
+    },
+    {
+      "role": "assistant",
+      "text": "Atualizei o título e as meta tags de SEO da página inicial, incluindo description e Open Graph. O layout e o restante do conteúdo foram preservados."
     }
   ]
 }
