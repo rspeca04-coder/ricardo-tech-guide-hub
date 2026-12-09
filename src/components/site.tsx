@@ -3,6 +3,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { publicContentQueryOptions } from "@/lib/content.queries";
 import { whatsappUrl } from "@/lib/content";
+import logoAsset from "@/assets/logo-ricardo.png.asset.json";
 
 // Fallback usado pelas seções públicas que ainda não foram migradas para o conteúdo do painel.
 export const WHATSAPP = "https://wa.me/5519982497244";
@@ -25,8 +26,18 @@ export function Header({ isSignedIn }: { isSignedIn: boolean }) {
   const whatsapp = whatsappUrl(settings.whatsapp_number);
   return (
     <header className="mx-auto max-w-6xl px-4 pt-4">
-      <div className="flex items-center justify-between gap-4 rounded-2xl bg-card px-5 py-3 shadow-soft">
-        <nav className="hidden gap-6 text-sm md:flex">
+      <div className="flex items-center justify-between gap-4 rounded-2xl bg-card px-4 py-3 shadow-soft sm:px-5">
+        <Link to="/" aria-label="Ricardo · Técnico de Informática — ir para o início" className="shrink-0">
+          <img
+            src={logoAsset.url}
+            alt="Ricardo · Técnico de Informática"
+            width={1939}
+            height={501}
+            fetchPriority="high"
+            className="h-11 w-auto md:h-14"
+          />
+        </Link>
+        <nav className="hidden gap-5 text-sm lg:flex xl:gap-6">
           {nav.map((n) => (
             <Link key={n.to} to={n.to} activeOptions={{ exact: true }} className="text-muted-foreground transition-colors hover:text-foreground" activeProps={{ className: "font-medium text-primary" }}>
               {n.label}
@@ -36,9 +47,9 @@ export function Header({ isSignedIn }: { isSignedIn: boolean }) {
             {isSignedIn ? "Painel" : "Admin"}
           </Link>
         </nav>
-        <a href={whatsapp} target="_blank" rel="noreferrer" className="rounded-xl bg-secondary px-4 py-2 text-sm font-semibold text-secondary-foreground">Orçamento</a>
+        <a href={whatsapp} target="_blank" rel="noreferrer" className="shrink-0 rounded-xl bg-secondary px-4 py-2 text-sm font-semibold text-secondary-foreground">Orçamento</a>
       </div>
-      <nav className="mt-3 flex gap-4 overflow-x-auto px-1 text-sm md:hidden">
+      <nav className="mt-3 flex gap-4 overflow-x-auto px-1 text-sm lg:hidden">
         {nav.map((n) => (
           <Link key={n.to} to={n.to} activeOptions={{ exact: true }} className="shrink-0 text-muted-foreground" activeProps={{ className: "font-medium text-primary" }}>{n.label}</Link>
         ))}
