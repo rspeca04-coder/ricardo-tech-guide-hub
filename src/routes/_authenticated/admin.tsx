@@ -20,7 +20,7 @@ const input = "mt-1.5 w-full rounded-xl border bg-background px-3.5 py-2.5 text-
 const primaryButton = "inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground disabled:opacity-50";
 const secondaryButton = "inline-flex items-center justify-center gap-2 rounded-xl bg-secondary px-4 py-2.5 text-sm font-semibold text-secondary-foreground disabled:opacity-50";
 
-type Tab = "settings" | "social" | "videos" | "downloads";
+type Tab = "settings" | "social" | "videos" | "downloads" | "password";
 
 function AdminPage() {
   const { data } = useSuspenseQuery(adminContentQueryOptions);
@@ -47,6 +47,7 @@ function AdminPage() {
     { id: "social", label: "Redes sociais", count: data.socialLinks.length },
     { id: "videos", label: "Vídeos", count: data.videos.length },
     { id: "downloads", label: "ISOs e drivers", count: data.downloads.length },
+    { id: "password", label: "Senha" },
   ];
 
   return (
@@ -76,6 +77,7 @@ function AdminPage() {
         {tab === "social" && <SocialManager items={data.socialLinks} refresh={refresh} />}
         {tab === "videos" && <VideoManager items={data.videos} refresh={refresh} />}
         {tab === "downloads" && <DownloadManager items={data.downloads} refresh={refresh} />}
+        {tab === "password" && <PasswordEditor />}
       </div>
     </section>
   );
@@ -338,4 +340,38 @@ function DownloadEditor({ item, refresh }: { item: DownloadItem | null; refresh:
 
 function ManagerHeading({ title, text }: { title: string; text: string }) {
   return <div className="mb-5"><h2 className="text-2xl font-bold">{title}</h2><p className="mt-1 text-muted-foreground">{text}</p></div>;
+}
+
+function PasswordEditor() {
+  const [password, setPassword] = useState("");
+  const [confirm, setConfirm] = useState("");
+  const [saving, setSaving] = useState(false);
+
+  async function save() {
+    if (password.length < 8) return void toast.error("A senha precisa ter pelo menos 8 caracteres.");
+    if (password !== confirm) return void toast.error("As senhas não são iguais.");
+    setSaving(true);
+    const { error } = await supabase.auth.updateUser({ password });
+    setSaving(false);
+    if (error) return void toast.error("Não foi possível trocar a senha. Tente outra senha.");
+    setPassword("");
+    setConfirm("");
+    toast.success("Senha alterada. Use a nova senha no próximo acesso.");
+  }
+
+  return (
+    <div className="max-w-2xl rounded-2xl bg-card p-7 shadow-soft">
+      <h2 className="text-xl font-bold">Trocar senha</h2>
+      <p className="mt-1 text-sm text-muted-foreground">Escolha uma nova senha para entrar no painel.</p>
+      <div className="mt-6 grid gap-5 sm:grid-cols-2">
+        <label className="text-sm font-medium">Nova senha
+          <input type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} className={input} />
+        </label>
+        <label className="text-sm font-medium">Repita a nova senha
+          <input type="password" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} className={input} />
+        </label>
+      </div>
+      <button onClick={save} disabled={saving} className={`${primaryButton} mt-6`}><Save className="h-4 w-4" />{saving ? "Salvando..." : "Salvar nova senha"}</button>
+    </div>
+  );
 }
