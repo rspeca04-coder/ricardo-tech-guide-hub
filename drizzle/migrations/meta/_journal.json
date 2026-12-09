@@ -29,6 +29,13 @@
       "when": 1796412854635,
       "tag": "0003_create_downloads",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796838615098,
+      "tag": "0004_restrict_has_role_to_self",
+      "breakpoints": true
     }
   ]
 }
