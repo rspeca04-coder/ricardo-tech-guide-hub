@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-09T13:49:49.232Z",
+  "updated_at": "2026-12-09T13:49:53.806Z",
   "messages": [
     {
       "role": "user",
@@ -237,6 +237,10 @@
     {
       "role": "assistant",
       "text": "Removi o link “Admin/Painel” dos menus desktop e mobile. O acesso ao painel pela rota continua disponível."
+    },
+    {
+      "role": "assistant",
+      "text": "Alterações aplicadas no GitHub: src/components/site.tsx"
     }
   ]
 }
