@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-09T13:47:25.878Z",
+  "updated_at": "2026-12-09T13:49:49.232Z",
   "messages": [
     {
       "role": "user",
@@ -228,6 +228,15 @@
     {
       "role": "assistant",
       "text": "Para corrigir a alteração de senha pelo e-mail, preciso ajustar a configuração de autenticação ou o fluxo de redefinição do Supabase. Os arquivos disponíveis mostram o formulário de redefinição, mas não incluem a configuração de URL de redirecionamento do projeto. Envie essa configuração ou o arquivo correspondente para que eu identifique a causa e faça a correção.\n\nNenhuma alteração foi publicada no GitHub."
+    },
+    {
+      "role": "user",
+      "text": "remover o admin do menu",
+      "attachments": []
+    },
+    {
+      "role": "assistant",
+      "text": "Removi o link “Admin/Painel” dos menus desktop e mobile. O acesso ao painel pela rota continua disponível."
     }
   ]
 }
