@@ -21,7 +21,7 @@ export function usePublicContent() {
   return useSuspenseQuery(publicContentQueryOptions).data;
 }
 
-export function Header({ isSignedIn }: { isSignedIn: boolean }) {
+export function Header() {
   const { settings } = usePublicContent();
   const whatsapp = whatsappUrl(settings.whatsapp_number);
   return (
@@ -43,9 +43,6 @@ export function Header({ isSignedIn }: { isSignedIn: boolean }) {
               {n.label}
             </Link>
           ))}
-          <Link to="/admin" className="text-muted-foreground transition-colors hover:text-foreground" activeProps={{ className: "font-medium text-primary" }}>
-            {isSignedIn ? "Painel" : "Admin"}
-          </Link>
         </nav>
         <a href={whatsapp} target="_blank" rel="noreferrer" className="shrink-0 rounded-xl bg-secondary px-4 py-2 text-sm font-semibold text-secondary-foreground">Orçamento</a>
       </div>
@@ -53,7 +50,6 @@ export function Header({ isSignedIn }: { isSignedIn: boolean }) {
         {nav.map((n) => (
           <Link key={n.to} to={n.to} activeOptions={{ exact: true }} className="shrink-0 text-muted-foreground" activeProps={{ className: "font-medium text-primary" }}>{n.label}</Link>
         ))}
-        <Link to="/admin" className="shrink-0 text-muted-foreground" activeProps={{ className: "font-medium text-primary" }}>{isSignedIn ? "Painel" : "Admin"}</Link>
       </nav>
     </header>
   );
