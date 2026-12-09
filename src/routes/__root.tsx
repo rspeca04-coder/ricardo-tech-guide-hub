@@ -1,6 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Outlet, Link, createRootRouteWithContext, useRouter, HeadContent, Scripts, type ErrorComponentProps } from "@tanstack/react-router";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { publicContentQueryOptions } from "@/lib/content.queries";
@@ -74,23 +74,19 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
-  const [isSignedIn, setIsSignedIn] = useState(false);
 
   useEffect(() => {
-    let mounted = true;
-    void supabase.auth.getUser().then(({ data }) => { if (mounted) setIsSignedIn(Boolean(data.user)); });
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
       if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
-      setIsSignedIn(event !== "SIGNED_OUT");
       void router.invalidate();
       if (event !== "SIGNED_OUT") void queryClient.invalidateQueries();
     });
-    return () => { mounted = false; subscription.unsubscribe(); };
+    return () => { subscription.unsubscribe(); };
   }, [queryClient, router]);
 
   return (
     <QueryClientProvider client={queryClient}>
-      <Header isSignedIn={isSignedIn} />
+      <Header />
       <main className="mx-auto max-w-6xl px-4"><Outlet /></main>
       <Footer />
       <Toaster />
